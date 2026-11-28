@@ -1,0 +1,14 @@
+.idea/
+*.iml
+target/
+node_modules/
+dist/
+__pycache__/
+.venv/
+venv/
+*.pyc
+*.log
+*.mv.db
+*.trace.db
+.env
+.env.*
