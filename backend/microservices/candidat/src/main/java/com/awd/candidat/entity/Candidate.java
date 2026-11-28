@@ -2,6 +2,9 @@ package com.awd.candidat.entity;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "candidate")
 public class Candidate {
@@ -36,6 +39,14 @@ public class Candidate {
         this.lastname = lastname;
         this.email = email;
     }
+    @ElementCollection
+    private Set<Long> favoriteJobs = new HashSet<>();
+
+    public Set<Long> getFavoriteJobs() { return favoriteJobs; }
+    public void setFavoriteJobs(Set<Long> favoriteJobs) {
+        this.favoriteJobs = favoriteJobs;
+    }
+
 
     /** Keeps both sides of the relationship in sync. */
     public void setAddress(Address address) {
@@ -61,4 +72,6 @@ public class Candidate {
     public void setEmail(String email) { this.email = email; }
 
     public Address getAddress() { return address; }
+
+
 }
